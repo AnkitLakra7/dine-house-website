@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dine House | Restaurant in Greater Noida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container nav">
+      <a href="#home" class="logo">Dine <span>House</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a>
+        <a href="#reservation">Book Table</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="outline" onclick="openModal('cartModal')">Cart (<span id="cartCount">0</span>)</button>
+        <button class="gold" id="loginNavBtn" onclick="openModal('loginModal')">Login</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="overlay">
+      <div class="container hero-content">
+        <p class="subtitle">Prasandi Market, Gamma 1 - Greater Noida</p>
+        <h1>A Celebration of Global Flavors Under One Roof</h1>
+        <p>Savor authentic North Indian, Chinese, Asian, Continental, Italian, and Middle Eastern dishes crafted for
+          memorable evenings.</p>
+        <div class="hero-actions"><a class="gold" href="#menu">Explore Menu</a><a class="outline"
+            href="#reservation">Reserve a Table</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section cream">
+    <div class="container">
+      <header class="section-head">
+        <p class="tag">Our Culinary Selection</p>
+        <h2>Signature Multi-Cuisine Menu</h2>
+        <p>Filter by cuisine and add dishes to your cart.</p>
+      </header>
+      <div class="filters" id="filterBar">
+        <button class="filter active" onclick="filterMenu('All',this)">All</button>
+        <button class="filter" onclick="filterMenu('North Indian',this)">North Indian</button>
+        <button class="filter" onclick="filterMenu('Chinese',this)">Chinese</button>
+        <button class="filter" onclick="filterMenu('Asian',this)">Asian</button>
+        <button class="filter" onclick="filterMenu('Continental',this)">Continental</button>
+        <button class="filter" onclick="filterMenu('Italian',this)">Italian</button>
+        <button class="filter" onclick="filterMenu('Middle Eastern',this)">Middle Eastern</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section dark">
+    <div class="container">
+      <header class="section-head light">
+        <p class="tag">Visual Taste</p>
+        <h2>Ambience &amp; Dish Gallery</h2>
+      </header>
+      <div class="gallery-grid">
+        <article class="gallery-item"
+          onclick="openLightbox('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80','Warm and Elegant Dining Hall')">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
+            alt="Restaurant interior"><span>Warm Dining Ambience</span>
+        </article>
+        <article class="gallery-item"
+          onclick="openLightbox('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80','North Indian Curries')">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80"
+            alt="North Indian feast"><span>Royal North Indian Feast</span>
+        </article>
+        <article class="gallery-item"
+          onclick="openLightbox('https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80','Asian Dim Sum')">
+          <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80"
+            alt="Asian dim sum"><span>Asian Wok &amp; Dim Sum</span>
+        </article>
+        <article class="gallery-item"
+          onclick="openLightbox('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80','Italian Pizza')">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+            alt="Italian pizza"><span>Artisan Italian Pizza</span>
+        </article>
+        <article class="gallery-item"
+          onclick="openLightbox('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80','Continental Grill')">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+            alt="Continental grill"><span>Continental Grill</span>
+        </article>
+        <article class="gallery-item"
+          onclick="openLightbox('https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80','Middle Eastern Mezze')">
+          <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80"
+            alt="Middle Eastern platter"><span>Middle Eastern Mezze</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservation" class="section cream">
+    <div class="container">
+      <header class="section-head">
+        <p class="tag">Plan Your Visit</p>
+        <h2>Book a Table</h2>
+      </header>
+      <form class="card form-grid" onsubmit="bookTable(event)">
+        <label>Full Name<input id="guestName" required placeholder="Enter your name"></label>
+        <label>Phone Number<input id="guestPhone" type="tel" required placeholder="+91 98765 43210"></label>
+        <label>Date<input id="bookingDate" type="date" required></label>
+        <label>Time Slot<select id="bookingTime">
+            <option>1:00 PM</option>
+            <option>2:30 PM</option>
+            <option selected>7:30 PM</option>
+            <option>9:00 PM</option>
+          </select></label>
+        <label>Number of Guests<select id="guestCount">
+            <option>2 Guests</option>
+            <option selected>4 Guests</option>
+            <option>6 Guests</option>
+            <option>8+ Guests</option>
+          </select></label>
+        <label>Special Request (Optional)<input id="specialNote" placeholder="Birthday, window seat, etc."></label>
+        <button type="submit" class="gold full">Confirm Table Reservation</button>
+      </form>
+      <div id="bookingResult" class="alert hidden"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section beige">
+    <div class="container contact-grid">
+      <div>
+        <p class="tag">Visit Us</p>
+        <h2>Location &amp; Hours</h2>
+        <p class="muted">Conveniently located in Gamma 1, Greater Noida.</p>
+        <ul class="contact-list">
+          <li><b>Address:</b> Prasandi Market, Gamma 1, Greater Noida, UP 201310</li>
+          <li><b>Hours:</b> Monday-Sunday, 11:30 AM-11:30 PM</li>
+          <li><b>Phone:</b> +91 98110 45210</li>
+          <li><b>Email:</b> hello@dinehousegreaternoida.in</li>
+        </ul>
+      </div>
+      <iframe title="Dine House Location"
+        src="https://www.google.com/maps?q=Gamma+1,+Greater+Noida,+Uttar+Pradesh&output=embed" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo">Dine <span>House</span></div>
+      <p>Prasandi Market, Gamma 1, Greater Noida - Multi-Cuisine Dining</p>
+      <small>&copy; 2026 Dine House Restaurant</small>
+    </div>
+  </footer>
+
+  <div id="cartModal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Your Food Cart</h3><button class="close" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="summary">
+        <p>Subtotal <b>&#8377;<span id="subtotalAmount">0</span></b></p>
+        <p>GST (5%) <b>&#8377;<span id="taxAmount">0</span></b></p>
+        <p class="total">Total <b>&#8377;<span id="totalAmount">0</span></b></p>
+        <button class="gold full" onclick="placeOrder()">Place Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-box small">
+      <div class="modal-head">
+        <h3 id="authTitle">Welcome Back</h3><button class="close" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <form onsubmit="handleAuth(event)">
+        <label id="nameField" class="hidden">Your Name<input id="authName" placeholder="Enter your name"></label>
+        <label>Email Address<input id="authEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" type="password" required placeholder="Enter password"></label>
+        <button class="gold full" id="authSubmitBtn">Login</button>
+      </form>
+      <p class="auth-switch"><span id="authSwitchText">New to Dine House?</span> <a href="#" onclick="toggleAuth(event)"
+          id="authSwitchLink">Create an account</a></p>
+    </div>
+  </div>
+
+  <div id="lightboxModal" class="modal" onclick="closeModal('lightboxModal')">
+    <div class="lightbox" onclick="event.stopPropagation()">
+      <button class="close light-close" onclick="closeModal('lightboxModal')">&times;</button>
+      <img id="lightboxImg" alt="Gallery preview">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+  <div id="toast" class="toast">Item added to cart!</div>
+  <script src="script.js"></script>
+</body>
+
+</html>
